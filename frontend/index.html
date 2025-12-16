@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Network Monitor - Host Discovery</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <div class="brand">Network Monitor</div>
+      <div class="subtitle">Host Discovery</div>
+    </header>
+
+    <main class="container">
+      <section class="controls">
+        <div class="inputs">
+          <label class="field">
+            <span>Modo</span>
+            <select id="mode">
+              <option value="auto">Auto (sub-rede)</option>
+              <option value="single">IP único</option>
+              <option value="range">Faixa de IPs</option>
+            </select>
+          </label>
+          <label class="field" id="field-ip" hidden>
+            <span>IP</span>
+            <input id="ip" type="text" placeholder="ex.: 192.168.1.50" />
+          </label>
+          <label class="field" id="field-start" hidden>
+            <span>Início</span>
+            <input id="start" type="text" placeholder="ex.: 192.168.1.10" />
+          </label>
+          <label class="field" id="field-end" hidden>
+            <span>Fim</span>
+            <input id="end" type="text" placeholder="ex.: 192.168.1.100" />
+          </label>
+          <label class="field">
+            <span>Concorrência</span>
+            <input id="conc" type="number" min="1" max="256" value="128" />
+          </label>
+        </div>
+        <button id="scanBtn" class="btn primary">Escanear Rede</button>
+        <div class="loader" id="loader" aria-hidden="true">
+          <div class="spinner"></div>
+          <span>Escaneando...</span>
+        </div>
+      </section>
+
+      <section class="summary" id="summary"></section>
+
+      <section class="table-wrap">
+        <table class="results" id="resultsTable">
+          <thead>
+            <tr>
+              <th>IP</th>
+              <th>Host</th>
+              <th>MAC</th>
+              <th>Fabricante</th>
+              <th>Status</th>
+              <th>Latência (ms)</th>
+            </tr>
+          </thead>
+          <tbody id="resultsBody"></tbody>
+        </table>
+        <div class="pagination-controls">
+          <button id="prevPageBtn" class="btn" disabled>Anterior</button>
+          <span id="pageInfo">Página 1 de 1</span>
+          <button id="nextPageBtn" class="btn" disabled>Próximo</button>
+        </div>
+      </section>
+
+      <section class="error" id="error" aria-live="polite"></section>
+    </main>
+
+    <footer class="app-footer">
+      <span>Desenvolvido por Guilherme Henrique</span>
+      <span>Aprendizado de Redes: ping ICMP, sub-redes e varredura local.</span>
+    </footer>
+
+    <script src="/script.js" defer></script>
+  </body>
+</html>

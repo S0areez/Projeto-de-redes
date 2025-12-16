@@ -1,0 +1,142 @@
+:root {
+  --bg: #0e1116;
+  --panel: #151a21;
+  --text: #e6edf3;
+  --muted: #9aa7b1;
+  --primary: #3b82f6;
+  --green: #22c55e;
+  --red: #ef4444;
+  --border: #243042;
+}
+
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+}
+
+.app-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 24px;
+  background: var(--panel);
+  border-bottom: 1px solid var(--border);
+}
+.brand { font-size: 18px; font-weight: 700; }
+.subtitle { color: var(--muted); font-size: 14px; }
+
+.container {
+  max-width: 1100px;
+  margin: 24px auto;
+  padding: 0 16px;
+}
+
+.controls { display: flex; align-items: center; gap: 16px; }
+.inputs { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; }
+.field { display: flex; flex-direction: column; gap: 6px; }
+.field span { color: var(--muted); font-size: 12px; }
+[hidden] { display: none !important; }
+input[type="text"], input[type="number"], select {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 8px 10px;
+  border-radius: 10px;
+}
+.btn {
+  appearance: none;
+  border: 1px solid var(--border);
+  color: var(--text);
+  background: var(--panel);
+  padding: 10px 16px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 600;
+}
+.btn.primary { border-color: var(--primary); }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.loader { display: none; align-items: center; gap: 10px; color: var(--muted); }
+.loader[aria-hidden="false"] { display: inline-flex; }
+.spinner {
+  width: 16px; height: 16px;
+  border: 2px solid var(--border);
+  border-top-color: var(--primary);
+  border-radius: 50%;
+  animation: spin 0.9s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.summary {
+  margin-top: 16px;
+  padding: 12px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.table-wrap { margin-top: 16px; }
+table.results {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+}
+table.results th, table.results td {
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+}
+table.results thead th { background: #12161c; font-weight: 700; }
+table.results tbody tr:hover { background: #12161c; }
+
+.status-badge {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+}
+.status-badge.online { background: rgba(34, 197, 94, 0.5); color: var(--green); border: 1px solid rgba(34, 197, 94, 0.7); box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2); }
+.status-badge.offline { background: rgba(239, 68, 68, 0.5); color: var(--red); border: 1px solid rgba(239, 68, 68, 0.7); box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2); }
+
+.mode-badge {
+  display: inline-block;
+  padding: 4px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  margin-right: 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+.mode-badge-auto { background: rgba(59, 130, 246, 0.2); color: var(--primary); border: 1px solid rgba(59, 130, 246, 0.4); }
+.mode-badge-single { background: rgba(34, 197, 94, 0.2); color: var(--green); border: 1px solid rgba(34, 197, 94, 0.4); }
+.mode-badge-range { background: rgba(168, 85, 247, 0.2); color: #a855f7; border: 1px solid rgba(168, 85, 247, 0.4); }
+
+.error {
+  margin-top: 16px;
+  color: var(--red);
+  font-weight: 600;
+}
+
+.app-footer {
+  margin-top: 32px;
+  padding: 16px 24px;
+  color: var(--muted);
+  border-top: 1px solid var(--border);
+}
+
+@media (max-width: 640px) {
+  .controls { flex-wrap: wrap; }
+  .inputs { width: 100%; }
+  table.results th:nth-child(3), table.results td:nth-child(3) { display: none; }
+}
